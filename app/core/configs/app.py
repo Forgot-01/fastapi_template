@@ -100,7 +100,7 @@ class AppConfig(BaseConfig):
         return _with_scheme(self.STORAGE_PUBLIC_URL, secure=self.STORAGE_PUBLIC_SECURE)
 
     BROKER_URL: str = ""
-    GROUP_ID: str = ""
+    CLIENT_ID: str = ""
 
     SMTP_TLS: bool = True
     SMTP_SSL: bool = False
