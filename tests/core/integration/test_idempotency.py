@@ -4,8 +4,8 @@ import pytest
 from pydantic import BaseModel
 from redis.asyncio import Redis
 
+from app.core.api.idempotency import IdempotencyStore
 from app.core.exceptions import IdempotencyConflictError
-from app.core.services.idempotency import IdempotencyStore
 
 
 class Result(BaseModel):

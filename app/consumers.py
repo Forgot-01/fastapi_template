@@ -61,7 +61,7 @@ def init_app() -> AsgiFastStream:
         app_config.BROKER_URL,
         client_id=app_config.CLIENT_ID,
         middlewares=(
-            KafkaPrometheusMiddleware(registry=registry, app_name="main"),
+            KafkaPrometheusMiddleware(registry=registry),
         ),
         logger=log
     )

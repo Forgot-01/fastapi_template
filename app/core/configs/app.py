@@ -81,6 +81,8 @@ class AppConfig(BaseConfig):
     STORAGE_SECURE: bool = False
     STORAGE_PUBLIC_SECURE: bool = True
     STORAGE_SSE: bool = False
+    SSE_ALGORITHM: str = "AES256"
+    DOWNLOAD_CHUNK_SIZE: int = 256 * 1024
 
     @computed_field # type: ignore[prop-decorator]
     @property
@@ -100,7 +102,7 @@ class AppConfig(BaseConfig):
         return _with_scheme(self.STORAGE_PUBLIC_URL, secure=self.STORAGE_PUBLIC_SECURE)
 
     BROKER_URL: str = ""
-    CLIENT_ID: str = ""
+    CLIENT_ID: str = "main"
 
     SMTP_TLS: bool = True
     SMTP_SSL: bool = False
@@ -148,6 +150,8 @@ class AppConfig(BaseConfig):
     WS_GATEWAY_STREAM_CLAIM_COUNT: int = 100
     WS_GATEWAY_STREAM_CLAIM_INTERVAL: int = 30
     WS_GATEWAY_STREAM_METRICS_INTERVAL: int = 15
+
+    MAX_SIDE: int = 100
 
     @model_validator(mode="after")
     def validate_production_required_settings(self) -> AppConfig:
