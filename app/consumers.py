@@ -3,7 +3,6 @@ import os
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
-import structlog
 from dishka_faststream import FastStreamProvider, setup_dishka
 from faststream import ContextRepo
 from faststream.asgi import AsgiFastStream, AsgiResponse, get
@@ -56,14 +55,13 @@ async def metrics(scope) -> AsgiResponse: # noqa: ARG001
 def init_app() -> AsgiFastStream:
     configure_logging()
     registry = CollectorRegistry()
-    log = structlog.get_logger("main")
     broker = KafkaBroker(
         app_config.BROKER_URL,
         client_id=app_config.CLIENT_ID,
         middlewares=(
             KafkaPrometheusMiddleware(registry=registry),
         ),
-        logger=log
+        logger=None
     )
     app = AsgiFastStream(
         broker,
@@ -71,7 +69,7 @@ def init_app() -> AsgiFastStream:
         asgi_routes=[
             ("/metrics", metrics),
         ],
-        logger=log
+        logger=None
     )
 
     setup_router(broker)
